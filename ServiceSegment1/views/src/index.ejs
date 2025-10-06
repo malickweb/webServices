@@ -1,0 +1,73 @@
+<%- include('header'); %>
+<div class="k_header">
+    <div class="k_title">
+        <h1>WebService Segment</h1>
+    </div>
+</div>
+<div class="k_body">
+    <a href="https://help.com/setting-up-/" target="_blank">links to the doc</a>
+    <ul>
+        <li>
+            <div class="k_box">
+                <h3>List of campaign for the customData</h3>
+                <p>https://customers.com/segment/list?sitecode={SITECODE}</p>
+            </div>
+        </li>
+        <li>
+            <div class="k_box">
+                <h3>List of campaign</h3>
+                <p>https://customers.com/segment/segmentList?sitecode={SITECODE}</p>
+            </div>
+        </li>
+        <li>
+            <div class="k_box">
+                <h3>Obtain the segmentation of user</h3>
+                <p>https://customers.com/segment?sitecode={SITECODE}&id={EMAIL}</p>
+            </div>
+        </li>
+        <li class="k_code">
+            <div class="k_box">
+                <h3>Example of code for customData. Use the “Custom Javascript Code”</h3>
+                <pre>
+                    if (window.localStorage.hasOwnProperty('_ply_visitor')) {
+                        let { email } = JSON.parse(window.localStorage.getItem('_ply_visitor'));
+                        let { siteCode } = let { siteCode } = 'YOUR_SITECODE';
+                        const xhr = new XMLHttpRequest();
+                        xhr.onreadystatechange = function () {
+                            if (this.readyState === 4) {
+                                const k_response = JSON.parse(xhr.response).split(/;/g);
+                                k_response.forEach((element) => {
+                                    if (element !== '') ########.API.Data.setCustomData('segment', element);
+                                });
+                            }
+                        };
+                        xhr.open('GET', `https://customers.com/segment/sitecode=${siteCode}&id=${email}`, false);
+                        xhr.send();
+                    }
+                    return;
+                </pre>
+            </div>
+        </li>
+        <li class="k_code">
+            <div class="k_box">
+                <h3>You can insert this snippet into the “Advanced settings” of the same custom data.</h3>
+                <pre>
+                    const segmentList = [];
+                    const xhr = new XMLHttpRequest();
+                    xhr.onreadystatechange = function () {
+                        if (this.readyState === 4) {
+                            JSON.parse(xhr.response)
+                                .forEach(element => {
+                                    segmentList.push({ value: element.list_name, label: element.list_name });
+                                });
+                        }
+                    };
+                    xhr.open('GET', `https://customers.com/segment/list/sitecode=YOUR_SITECODE`, false);
+                    xhr.send();
+                    return segmentList;
+                </pre>
+            </div>
+        </li>
+    </ul>
+</div>
+<%- include('footer'); %>

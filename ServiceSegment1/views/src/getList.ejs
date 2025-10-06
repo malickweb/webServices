@@ -1,0 +1,17 @@
+<%- include('header'); %>
+<div class="k_title">
+    <h1>LIST</h1>
+    <h3>Sitecode : <%= siteCode %></h3>
+    <h3>Number of lists : <%= data.length %></h3>
+</div>
+<div class="k_list">
+    <ul>
+        <% for (let i = 0; i < data.length; i++) { %>
+        <li>
+            <div class="k_block"><%= data[i].list_id %></div>
+            <div class="k_block"><%= data[i].list_name %></div>
+        </li>
+        <% } %>
+    </ul>
+</div>
+<%- include('footer'); %>
